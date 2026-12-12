@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our 2nd anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#2a0f24;--plum:#4a1840;--rose:#ff5c8a;--blush:#ffc2d1;--butter:#ffe08a;--paper:#fffaf4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 0,var(--plum),var(--night) 70vh) var(--night);color:var(--paper);font-family:Nunito,sans-serif;overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,.hand{font-family:Caveat,cursive}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#bg .ph{position:absolute;bottom:-40vh;width:clamp(80px,13vw,170px);opacity:.2;border-radius:10px;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-160vh) rotate(14deg)}}
+#gate{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;z-index:5;transition:.8s}
+#gate.gone{opacity:0;transform:scale(1.6);pointer-events:none;visibility:hidden}
+#open{width:210px;height:210px;border:0;background:none;cursor:pointer;position:relative;animation:beat 1.3s infinite}
+#open svg{width:100%;height:100%;fill:var(--rose);filter:drop-shadow(0 0 28px var(--rose))}
+#open span{position:absolute;inset:0 0 14px;display:grid;place-content:center;font:700 2.3rem Caveat,cursive;color:var(--paper)}
+@keyframes beat{15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.06)}}
+main{position:relative;z-index:1;display:none}
+main.on{display:block}
+section{padding:60px 16px;max-width:1000px;margin:auto;text-align:center}
+#hello{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px}
+h1{font-size:clamp(3rem,11vw,6.5rem);line-height:1;color:var(--blush)}
+h1 i{display:inline-block;font-style:normal;white-space:pre;opacity:0;animation:pop .6s forwards cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(-20deg) scale(.3)}to{opacity:1;transform:none}}
+.letter{background:var(--paper);color:var(--night);max-width:540px;width:100%;padding:30px 26px;border-radius:4px;transform:rotate(-1.5deg);box-shadow:0 20px 50px #0008;font:600 1.6rem/1.35 Caveat,cursive;text-align:left;white-space:pre-line;min-height:250px}
+h2{font-size:clamp(2.2rem,7vw,3.4rem);color:var(--butter);margin-bottom:34px}
+.ph{aspect-ratio:3/4;object-fit:cover;display:block;width:100%}
+.missing{display:grid;place-content:center;background:var(--blush);color:var(--plum);font:700 1.6rem Caveat,cursive;aspect-ratio:3/4}
+.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pol{width:clamp(145px,23vw,215px);background:var(--paper);padding:9px 9px 34px;position:relative;transform:rotate(var(--r));box-shadow:0 12px 28px #0007;cursor:pointer}
+.pol::before{content:"";position:absolute;top:-10px;left:32%;width:36%;height:22px;background:#ffe08acc;transform:rotate(-4deg)}
+.pol:hover{transform:scale(1.08);z-index:2}
+.film{overflow:hidden;background:#12050f;padding:8px 0;transform:rotate(-3deg);width:110vw;margin-left:calc(50% - 55vw);border-block:12px dashed var(--paper)}
+.track{display:flex;width:max-content;animation:roll 28s linear infinite}
+.track .ph{width:190px;margin-right:10px;cursor:pointer}
+@keyframes roll{to{transform:translateX(-50%)}}
+.collage{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:760px;margin:auto}
+.collage .ph{height:100%;border-radius:12px;cursor:pointer}
+.collage .big{grid-area:span 2/span 2;border:5px solid var(--rose)}
+.heart{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:640px;margin:auto}
+.heart .ph{border-radius:6px;cursor:pointer;font-size:1rem}
+.reveal{opacity:0;transform:scale(.85);transition:.9s}
+.reveal.seen{opacity:1;transform:none}
+#zoom{position:fixed;inset:0;background:#12050fee;z-index:9;display:none;place-items:center;cursor:pointer}
+#zoom img{max-width:92vw;max-height:90vh;border:8px solid var(--paper)}
+.bit{position:fixed;z-index:8;pointer-events:none;color:var(--rose)}
+@media(max-width:600px){.collage{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.film{overflow-x:auto}#bg{display:none}}
+</style>
+</head>
+<body class="locked">
+<div id="bg"></div>
+<div id="gate">
+  <button id="open" aria-label="Click me"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.300 4.3 3 7.2 3c1.9 0 3.6 1 4.8 2.700C13.2 4 14.900 3 16.800 3 19.700 3 22 5.300 22 8.200 22 12 19 15.500 12 21z"/></svg><span>click me</span></button>
+  <p class="hand" style="font-size:1.6rem">For December 14</p>
+</div>
+<main>
+  <section id="hello"><h1></h1><p class="hand" style="font-size:1.8rem;color:var(--butter)">December 14, 2024 to December 14, 2026</p><div class="letter"></div><p class="hand" style="font-size:1.5rem">scroll down, there’s more ↓</p></section>
+  <section><h2>Little moments</h2><div class="polaroids"></div></section>
+  <section><h2>Our movie so far</h2><div class="film"><div class="track"></div></div></section>
+  <section><h2>My favorite view</h2><div class="collage"></div></section>
+  <section><h2>All of it, all of you</h2><div class="heart reveal"></div><h2 style="margin-top:34px" id="end"></h2></section>
+</main>
+<div id="zoom"><img alt="Enlarged photo"></div>
+<script>
+// ===== EDIT YOUR WORDS HERE =====
+const GREETING = "Happy 2nd anniversary, my love";
+const NOTE = `Hi lalove,
+
+Two years, and you're still my favorite person to tell things to and to be with everyday.
+Thank you for your patience, your laugh, and for always choosing me again and again.
+I'm so proud of you, of us, and I'm excited to do everything that we haven't done yet <3.
+
+I love you soo soo much!!
+– Alan`;
+const ENDING = "Here's to year three ♥, Through Infinity and Beyond!";
+// ================================
+
+const $ = s => document.querySelector(s);
+function photo(n, cls=""){
+  const img = new Image(), types = ["png","jpg","jpeg","PNG","JPG"]; let t = 0;
+  img.className = "ph " + cls; img.alt = "Us, photo " + n;
+  img.onerror = () => {
+    if (++t < types.length) img.src = `photos/${n}.${types[t]}`;
+    else { const d = document.createElement("div"); d.className = "missing " + cls; d.textContent = n; img.replaceWith(d); }
+  };
+  img.onclick = () => { $("#zoom img").src = img.src; $("#zoom").style.display = "grid"; };
+  img.src = `photos/${n}.png`;
+  return img;
+}
+$("#zoom").onclick = () => $("#zoom").style.display = "none";
+
+for (let i=0;i<12;i++){
+  const p = photo((i*7)%30+1);
+  p.style.left = (i*8.5-2)+"%"; p.style.animationDuration = 18+(i%5)*5+"s"; p.style.animationDelay = -i*3.7+"s";
+  $("#bg").append(p);
+}
+[1,2,3,4,5,6,7,8,9,10,11,12].forEach((n,i)=>{
+  const d = document.createElement("div"); d.className = "pol reveal";
+  d.style.setProperty("--r", [-7,4,-3,8,5,-6,3,-4][i%8]+"deg"); d.append(photo(n)); $(".polaroids").append(d);
+});
+[13,14,15,16,17,18,19,20,21,13,14,15,16,17,18,19,20,21].forEach(n=>$(".track").append(photo(n)));
+[22,23,24,25,26,27,28,29,30].forEach((n,i)=>$(".collage").append(photo(n, "reveal" + (i===0?" big":""))));
+// 30 photos arranged in a heart: [row, column]
+[[1,2],[1,3],[1,6],[1,7],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[3,2],[3,3],[3,4],[3,5],[3,6],[3,7],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[5,3],[5,4],[5,5],[5,6],[6,4],[6,5]].forEach(([r,c],i)=>{
+  const p = photo(i+1); p.style.gridArea = r+"/"+c; $(".heart").append(p);
+});
+
+function burst(count){
+  for (let i=0;i<count;i++){
+    const b = document.createElement("div"); b.className = "bit"; b.textContent = "♥";
+    b.style.cssText = `left:50%;top:50%;font-size:${14+Math.random()*34}px;color:${["#ff5c8a","#ffc2d1","#ffe08a"][i%3]}`;
+    document.body.append(b);
+    const a = Math.random()*6.28, d = 100+Math.random()*innerWidth*.6;
+    b.animate([{transform:"scale(0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${a}rad)`,opacity:0}],
+      {duration:1400+Math.random()*1200,easing:"cubic-bezier(.1,.8,.3,1)",fill:"forwards"}).onfinish = () => b.remove();
+  }
+}
+$("#open").onclick = () => {
+  burst(130); $("#gate").classList.add("gone");
+  setTimeout(()=>{
+    $("main").classList.add("on"); document.body.classList.remove("locked");
+    let k = 0;
+    GREETING.split(" ").forEach((w,j,all)=>{
+      const word = document.createElement("span"); word.style.whiteSpace = "nowrap";
+      [...w].forEach(ch=>{ const l = document.createElement("i"); l.textContent = ch; l.style.animationDelay = k++*.07+"s"; word.append(l); });
+      $("h1").append(word, j<all.length-1 ? " " : "");
+    });
+    $("#end").textContent = ENDING;
+    let c = 0;
+    setTimeout(function type(){ $(".letter").textContent = NOTE.slice(0,++c); if (c<NOTE.length) setTimeout(type,35); }, k*70+500);
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("seen"); if(e.target.matches(".heart")) burst(60); io.unobserve(e.target); } }),{threshold:.2});
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  }, 600);
+};
+</script>
+</body>
+</html>
